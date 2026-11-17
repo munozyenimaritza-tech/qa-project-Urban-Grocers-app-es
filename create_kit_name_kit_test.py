@@ -9,7 +9,15 @@ def get_kit_body(kit_name):
 
 def get_new_user_token():
     response = sender_stand_request.post_new_user(data.user_body)
-    return response.json()["authToken"]
+
+    assert response.status_code == 201, (
+        f"No se pudo crear el usuario. "
+        f"Código: {response.status_code}. "
+        f"Respuesta: {response.text}"
+    )
+
+    response_body = response.json()
+    return response_body["authToken"]
 
 def positive_assert(kit_body):
     response = sender_stand_request.post_new_client_kit(kit_body,get_new_user_token())
